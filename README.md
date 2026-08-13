@@ -52,19 +52,24 @@ The Astro app **is** the repo root, so every command runs from here — no `cd` 
 
 ---
 
-## Running the app
+## Setting up and running the app
 
 ```bash
 yarn install
-cp .env.example .env       # fill in OPTIMIZELY_GRAPH_SINGLE_KEY at minimum
-yarn dev                   # http://localhost:4321
+cp .env.example .env
 ```
 
+Update the new _.env_ file:
+- Get the values from CMS > Settings > API Keys. Fill in OPTIMIZELY_GRAPH_SINGLE_KEY at minimum
+- To create a Client ID and Secret: CMS > Settings > API Keys > Create API Key -- give it any name ("limitless")
+- HYATT_CONTAINER_KEY should be set to the content ID (GUID, with dashes removed) for the limitless parent page (CMS > Visual Builder > select the parent page for the limitless pages > Properties > GUID)
+
+### CMS Setup
 Sync the content type to the CMS and seed the example page:
 
 ```bash
-yarn cms:push                                    # sync HyattProposal to the CMS
-HYATT_CONTAINER_KEY=<cms-content-key> node scripts/seed-hyatt.mjs
+yarn cms:push                 # sync HyattProposal content types to the CMS
+node scripts/seed-hyatt.mjs   # Sync the initial page to the CMS
 ```
 
 `yarn cms:push` and the seed script both need `OPTIMIZELY_CMS_CLIENT_ID` /
